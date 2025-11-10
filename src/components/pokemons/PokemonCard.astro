@@ -1,0 +1,23 @@
+---
+import type {Pokemon} from '../../interfaces/pokemon'
+
+interface Props {
+    name:string;
+    url:string;
+}
+
+const {name,url} = Astro.props;
+
+const resp = await fetch(url);
+const data = await resp.json() as Pokemon;
+const imagen = data.sprites.other?.['official-artwork'].front_default;
+---
+
+<a 
+    href={`/pokemons/${name}`}   
+    class="rounded border flex flex-col justify-center items-center p-2"
+>
+    <img src={imagen} alt={name}/>
+    <span class="capitalize">{name}</span>
+
+</a>
