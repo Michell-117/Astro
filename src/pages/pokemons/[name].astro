@@ -2,7 +2,7 @@
 import type { GetStaticPaths } from "astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 import type { PokemonListResponse} from "../../interfaces/pokemon-list.response";
-import PokemonCard from "../../components/pokemons/PokemonCard.astro";
+import PokemonCard from "@components/pokemons/PokemonCard.astro";
 import type { Pokemon } from "../../interfaces/pokemon";
 
 export const getStaticPaths = ( async() => {
@@ -23,17 +23,25 @@ const {url} = Astro.props
 
 const resp = await fetch(url);
 const data = await resp.json() as Pokemon;
-const sonido = data.cries.latest
+const sonido = data.cries.latest;
+const id = url.split('/').at(-2);
+// const imagen = data.sprites.other?.['official-artwork'].front_default;
+const imagen = data.sprites.other?.['official-artwork'].front_default;
+
 ---
 
-<MainLayout title=`Pokémon | ${name}`>
+<MainLayout 
+    title={`Pokémon - #${id} ${name}`},
+    description={`Información sobre el pokémon ${name}`},
+    image={imagen}
+>
     <section class="mt-10 mx-10 flex flex-col justify-center items-center">
 
         <div>
             <a href="/" class="text-blue-500">Regresar</a>
             <h1 class="text-5xl capitalize">{name}</h1>
         </div>
-        <PokemonCard name={name} url={url}/>
+        <PokemonCard name={name} url={url} isBig />
         <audio controls class="mt-5">
             <source src={sonido} type="audio/ogg">
         </audio>
